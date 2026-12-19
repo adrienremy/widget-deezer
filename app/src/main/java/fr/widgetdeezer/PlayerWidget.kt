@@ -58,9 +58,11 @@ class PlayerWidget : GlanceAppWidget() {
     companion object {
         val PETIT = DpSize(110.dp, 110.dp)
         val LARGE = DpSize(220.dp, 90.dp)
+        /** Bande sur une ligne d'icônes (toute la largeur, peu de hauteur). */
+        val BANDE = DpSize(110.dp, 40.dp)
     }
 
-    override val sizeMode = SizeMode.Responsive(setOf(PETIT, LARGE))
+    override val sizeMode = SizeMode.Responsive(setOf(PETIT, LARGE, BANDE))
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val flow = WidgetState.flow(context)
@@ -74,9 +76,15 @@ class PlayerWidget : GlanceAppWidget() {
 @Composable
 private fun Contenu(s: TrackState) {
     val ctx = LocalContext.current
-    val large = LocalSize.current.width >= PlayerWidget.LARGE.width
+    val size = LocalSize.current
+    val large = size.width >= PlayerWidget.LARGE.width
     val ouvrirLecteur: Action = Player.launchIntent(ctx)?.let { actionStartActivity(it) }
         ?: actionStartActivity(Intent(ctx, MainActivity::class.java))
+
+    if (size == PlayerWidget.BANDE) {
+        Bande(s, ouvrirLecteur)
+        return
+    }
 
     Box(
         modifier = GlanceModifier.fillMaxSize().background(ColorProvider(Fond))
@@ -115,6 +123,39 @@ private fun Contenu(s: TrackState) {
                 Boutons(s, GlanceModifier.fillMaxWidth())
             }
         }
+    }
+}
+
+/** Disposition sur une seule ligne : pochette, titre et artiste, puis les boutons. */
+@Composable
+private fun Bande(s: TrackState, ouvrirLecteur: Action) {
+    Row(
+        modifier = GlanceModifier.fillMaxSize().background(ColorProvider(Fond))
+            .cornerRadius(20.dp).padding(horizontal = 8.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Pochette(s, GlanceModifier.size(46.dp).clickable(ouvrirLecteur))
+        Spacer(GlanceModifier.width(10.dp))
+        Column(
+            modifier = GlanceModifier.defaultWeight().clickable(ouvrirLecteur),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = s.title ?: "Aucun morceau",
+                style = TextStyle(ColorProvider(Blanc), fontSize = 14.sp, fontWeight = FontWeight.Bold),
+                maxLines = 1,
+            )
+            val sousTitre = s.artist ?: if (s.title == null) "Appuie sur lecture" else null
+            if (sousTitre != null) {
+                Text(
+                    text = sousTitre,
+                    style = TextStyle(ColorProvider(Gris), fontSize = 12.sp),
+                    maxLines = 1,
+                )
+            }
+        }
+        Spacer(GlanceModifier.width(4.dp))
+        Boutons(s, GlanceModifier)
     }
 }
 

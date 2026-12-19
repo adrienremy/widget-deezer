@@ -12,7 +12,8 @@ quand l'appli Deezer est fermée.
   reprendre la musique en arrière-plan, puis ouvre Deezer si ça ne marche pas.
 - Un appui sur la pochette ou le titre ouvre Deezer.
 - Option : suivre aussi les autres lecteurs quand Deezer ne joue pas.
-- Deux tailles : petit carré (pochette + boutons) ou large (pochette, titre, boutons).
+- Trois dispositions : petit carré (pochette + boutons), large (pochette, titre, boutons)
+  ou bande sur une seule ligne d'icônes (toute la largeur de l'écran).
 
 ## Installer
 
