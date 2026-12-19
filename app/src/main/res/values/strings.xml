@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Widget Deezer</string>
+    <string name="widget_name">Lecteur Deezer</string>
+    <string name="widget_description">Titre, pochette et commandes de lecture de Deezer</string>
+</resources>
